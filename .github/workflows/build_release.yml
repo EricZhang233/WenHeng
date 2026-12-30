@@ -1,0 +1,56 @@
+name: WenHeng-BuildRelease
+on:
+  workflow_call:
+    inputs:
+      tag:
+        required: true
+        type: string
+    outputs:
+      version:
+        value: ${{ jobs.build.outputs.version }}
+      artifact_name:
+        value: ${{ jobs.build.outputs.artifact_name }}
+      setup_name:
+        value: ${{ jobs.build.outputs.setup_name }}
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing release tag to build
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  build:
+    if: startsWith(inputs.tag, 'v')
+    runs-on: windows-2025-vs2026
+    timeout-minutes: 60
+    outputs:
+      version: ${{ steps.package.outputs.version }}
+      artifact_name: ${{ steps.package.outputs.artifact_name }}
+      setup_name: ${{ steps.package.outputs.setup_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: refs/tags/${{ inputs.tag }}
+          persist-credentials: false
+      - name: Build tagged sources and validate package
+        id: package
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          $version=[regex]::Match((Get-Content Version.cs -Raw),'Version = "(\d+\.\d+\.\d+)"').Groups[1].Value
+          if (!$version -or $env:RELEASE_TAG -cne "v$version") {throw 'Version.cs'}
+          & ./build.ps1 -Setup
+          $file=Get-Item "bin/Release/WenHeng_Setup_$version.exe"
+          if (!$file.Length -or $file.VersionInfo.ProductVersion -ne $version) {throw $file.Name}
+          "version=$version","artifact_name=WenHeng-$version","setup_name=$($file.Name)","setup_path=$($file.FullName)" | Add-Content $env:GITHUB_OUTPUT
+      - name: Store freshly built package
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ steps.package.outputs.artifact_name }}
+          path: ${{ steps.package.outputs.setup_path }}
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7

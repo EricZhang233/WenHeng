@@ -1,0 +1,106 @@
+<customUI xmlns="http://schemas.microsoft.com/office/2006/01/customui">
+  <ribbon>
+    <tabs>
+      <tab id="WenHengTab" label="文衡公文" insertAfterMso="TabView">
+        <group id="ggcreate" label="文档部件">
+          <button id="gwCreate" label="新建公文" tag="new" size="large" supertip="使用内嵌的无宏模板创建空白公文。当前文档保持不变。" getImage="GWImage" onAction="GWAction" />
+          <button label="页面版式" supertip="全部纵向节设为 A4，上 37、下 35、左 28、右 26 毫米，清除装订线和对称页边距，设为 22 行 × 28 字。保留横向节，可一次撤销。" getImage="GWImage" screentip="一键设置当前文档的公文版式" size="large" id="gwPageLayout" onAction="GWAction" tag="layout" />
+          <menu id="gwRedForms" size="large" label="红头公文" itemSize="large" screentip="红头公文" supertip="空白公文中直接插入。当前文件已有文字时，在新公文中创建框架。" getImage="GWImage">
+            <menuSeparator id="sepBase" title="红头文件与通知" />
+            <button id="formBase" label="通用红头文件" onAction="GWAction" description="公文标题、主送机关、正文和版记" getImage="GWImage" tag="p_redBase" />
+            <button id="formNotice" label="正式通知" onAction="GWAction" description="部署任务、明确责任和落实要求" getImage="GWImage" tag="p_redNotice" />
+            <button id="formIssue" label="印发通知" onAction="GWAction" description="另页附印发文件标题和正文" getImage="GWImage" tag="p_redIssue" />
+            <button id="formPass" label="转发通知" onAction="GWAction" description="原文标题、文号和补充意见" getImage="GWImage" tag="p_redPass" />
+            <button id="formMeet" label="会议通知" onAction="GWAction" description="时间地点、参会人员、报名和联系附注" getImage="GWImage" tag="p_redMeet" />
+            <menuSeparator id="sepRequest" title="上行文 · 含签发人" />
+            <button id="formRequest" label="上行请示" onAction="GWAction" description="签发人、请示事项、结语及联系附注" getImage="GWImage" tag="p_redRequest" />
+            <button id="formReport" label="上行报告" onAction="GWAction" description="签发人、基本情况、问题和下一步工作" getImage="GWImage" tag="p_redReport" />
+            <menuSeparator id="sepReply" title="其他常用文种" />
+            <button id="formReply" label="批复" onAction="GWAction" description="来文依据、批复意见及执行要求" getImage="GWImage" tag="p_redReply" />
+            <button id="formBrief" label="通报" onAction="GWAction" description="情况、处理意见和工作要求" getImage="GWImage" tag="p_redBrief" />
+            <button id="formDecision" label="决定" onAction="GWAction" description="决定依据、执行内容和生效时间" getImage="GWImage" tag="p_redDecision" />
+            <button id="formOpinion" label="意见" onAction="GWAction" description="总体要求、主要任务和组织实施" getImage="GWImage" tag="p_redOpinion" />
+            <button id="formPublic" label="通告" onAction="GWAction" description="公布事项、适用范围和执行时间" getImage="GWImage" tag="p_redPublic" />
+          </menu>
+          <menu id="menuwhole" label="正文框架" size="large" itemSize="large" getImage="GWImage">
+            <button id="op1" label="通知" tag="p_notice" onAction="GWAction" description="标题、主送、通知事项及落款" screentip="通知" supertip="标题、主送、通知事项及落款" getImage="GWImage" />
+            <button id="op2" label="请示" tag="p_request" onAction="GWAction" description="请示缘由、事项和请示结语" screentip="请示" supertip="请示缘由、事项和请示结语" getImage="GWImage" />
+            <button id="op3" label="报告" tag="p_report" onAction="GWAction" description="基本情况、存在问题及下一步工作" screentip="报告" supertip="基本情况、存在问题及下一步工作" getImage="GWImage" />
+            <button id="op4" label="批复" tag="p_reply" onAction="GWAction" description="来文依据、批复意见及落款" screentip="批复" supertip="来文依据、批复意见及落款" getImage="GWImage" />
+            <button id="op5" label="函" tag="p_letter" onAction="GWAction" description="来函事项、具体内容和结语" screentip="函" supertip="来函事项、具体内容和结语" getImage="GWImage" />
+          </menu>
+          <menu id="menupieces" label="组合部件" size="large" itemSize="large" getImage="GWImage">
+            <button id="op6" label="普通版头" tag="p_header" onAction="GWAction" description="机关标志、文号和普通红线" screentip="普通版头" supertip="机关标志、文号和普通红线" getImage="GWImage" />
+            <button id="op7" label="上行文版头" tag="p_upper" onAction="GWAction" description="机关标志、签发人文号行和红线" screentip="上行文版头" supertip="机关标志、签发人文号行和红线" getImage="GWImage" />
+            <button id="op8" label="普通文号" tag="p_normal" onAction="GWAction" description="机关代字、年份和序号" screentip="普通文号" supertip="机关代字、年份和序号" getImage="GWImage" />
+            <button id="op9" label="标题与主送" tag="p_main" onAction="GWAction" description="标题、主送机关及正文" screentip="标题与主送" supertip="标题、主送机关及正文" getImage="GWImage" />
+            <button id="op10" label="四级提纲" tag="p_outline" onAction="GWAction" description="四级自动编号和正文" screentip="四级提纲" supertip="四级自动编号和正文" getImage="GWImage" />
+            <button id="op11" label="单项附件" tag="p_attach" onAction="GWAction" description="单个附件说明" screentip="单项附件" supertip="单个附件说明" getImage="GWImage" />
+            <button id="op12" label="附件新页" tag="p_file" onAction="GWAction" description="自动编号、附件标题和正文" screentip="附件新页" supertip="自动编号、附件标题和正文" getImage="GWImage" />
+            <button id="op13" label="联系附注" tag="p_note" onAction="GWAction" description="联系人和联系电话" screentip="联系附注" supertip="联系人和联系电话" getImage="GWImage" />
+            <button id="op14" label="含抄送版记" tag="p_print" onAction="GWAction" description="抄送、印发机关和日期" screentip="含抄送版记" supertip="抄送、印发机关和日期" getImage="GWImage" />
+            <button id="op15" label="无抄送版记" tag="p_printonly" onAction="GWAction" description="仅印发机关和日期" screentip="无抄送版记" supertip="仅印发机关和日期" getImage="GWImage" />
+          </menu>
+          <button id="op16" label="上行签发" tag="p_up" onAction="GWAction" size="normal" screentip="上行签发" supertip="插入左右对齐的文号与签发人行。" getImage="GWImage" />
+          <button id="op17" label="附件清单" tag="p_many" onAction="GWAction" size="normal" screentip="附件清单" supertip="插入两项可编辑的附件说明。" getImage="GWImage" />
+          <button id="op18" label="署名日期" tag="p_sign" onAction="GWAction" size="normal" screentip="署名日期" supertip="插入署名及成文日期。" getImage="GWImage" />
+        </group>
+        <group id="ggmast" label="版头">
+          <button id="op19" label="机关标志" tag="s_A4" onAction="GWAction" size="large" screentip="A4 · 机关标志" supertip="红色小标宋。前有份号等内容时请相应减少段前留白。" getImage="GWImage" />
+          <button id="op20" label="份号" tag="s_A1" onAction="GWAction" size="normal" screentip="A1 · 份号" supertip="六位阿拉伯数字，顶格。" getImage="GWImage" />
+          <button id="op21" label="密级期限" tag="s_A2" onAction="GWAction" size="normal" screentip="A2 · 密级期限" supertip="三号黑体，输入密级及保密期限。" getImage="GWImage" />
+          <button id="op22" label="紧急程度" tag="s_A3" onAction="GWAction" size="normal" screentip="A3 · 紧急程度" supertip="三号黑体，顶格。" getImage="GWImage" />
+          <button id="op23" label="发文字号" tag="s_A5" onAction="GWAction" size="normal" screentip="A5 · 发文字号" supertip="普通文号居中。" getImage="GWImage" />
+          <button id="op24" label="上行文号" tag="s_A6" onAction="GWAction" size="normal" screentip="A6 · 上行文号" supertip="文号与签发人之间用一个 Tab。" getImage="GWImage" />
+          <button id="op25" label="签发人" tag="s_A7" onAction="GWAction" size="normal" screentip="A7 · 签发人" supertip="选中签发人标签后应用三号仿宋。" getImage="GWImage" />
+          <button id="op26" label="签发姓名" tag="s_A8" onAction="GWAction" size="normal" screentip="A8 · 签发姓名" supertip="仅选中姓名后应用三号楷体。" getImage="GWImage" />
+          <button id="op27" label="普通红线" tag="s_A9" onAction="GWAction" size="normal" screentip="A9 · 普通红线" supertip="在文号下的空段应用。" getImage="GWImage" />
+          <button id="op28" label="星形红线" tag="s_A10" onAction="GWAction" size="normal" screentip="A10 · 星形红线" supertip="按单位要求使用，勿与普通红线叠加。" getImage="GWImage" />
+        </group>
+        <group id="ggmain" label="标题与正文">
+          <button id="op29" label="公文标题" tag="s_B0" onAction="GWAction" size="large" screentip="B0 · 公文标题" supertip="二号小标宋，居中。" getImage="GWImage" />
+          <button id="op30" label="公文正文" tag="s_C2" onAction="GWAction" size="large" screentip="C2 · 公文正文" supertip="三号仿宋，首行空两字。" getImage="GWImage" />
+          <button id="op31" label="一级标题" tag="s_B1" onAction="GWAction" size="normal" screentip="B1 · 一级标题" supertip="一、三号黑体。" getImage="GWImage" />
+          <button id="op32" label="二级标题" tag="s_B2" onAction="GWAction" size="normal" screentip="B2 · 二级标题" supertip="（一）三号楷体。" getImage="GWImage" />
+          <button id="op33" label="三级标题" tag="s_B3" onAction="GWAction" size="normal" screentip="B3 · 三级标题" supertip="1. 三号仿宋。" getImage="GWImage" />
+          <button id="op34" label="四级标题" tag="s_B4" onAction="GWAction" size="normal" screentip="B4 · 四级标题" supertip="（1）三号仿宋。" getImage="GWImage" />
+          <button id="op35" label="主送机关" tag="s_C1" onAction="GWAction" size="normal" screentip="C1 · 主送机关" supertip="顶格，末尾输入全角冒号。" getImage="GWImage" />
+          <button id="op36" label="顶格正文" tag="s_C3" onAction="GWAction" size="normal" screentip="C3 · 顶格正文" supertip="正文无首行缩进。" getImage="GWImage" />
+        </group>
+        <group xmlns="http://schemas.microsoft.com/office/2006/01/customui" id="gwWidth" label="字宽">
+          <button id="gwFit" label="缩至一行" size="large" onAction="GWAction" screentip="保持字号，仅缩小字符宽度" supertip="选中文字或将光标放入段落。手动换行保持不变。" getImage="GWImage" tag="fit" />
+          <button id="gwRestore" label="恢复字宽" size="large" onAction="GWAction" supertip="恢复到 100%。如需上一次的字宽，请按 Ctrl+Z。" getImage="GWImage" tag="reset" />
+        </group>
+        <group id="ggend" label="落款与附件">
+          <button id="op37" label="附件编号" tag="s_G3" onAction="GWAction" size="large" screentip="G3 · 附件编号" supertip="空段应用，另起一页自动生成附件序号。" getImage="GWImage" />
+          <button id="op38" label="机关署名" tag="s_E1" onAction="GWAction" size="normal" screentip="E1 · 机关署名" supertip="署名段，默认按不盖章排版。" getImage="GWImage" />
+          <button id="op39" label="成文日期" tag="s_E2" onAction="GWAction" size="normal" screentip="E2 · 成文日期" supertip="阿拉伯数字标明年月日。" getImage="GWImage" />
+          <button id="op40" label="附注" tag="s_F1" onAction="GWAction" size="normal" screentip="F1 · 附注" supertip="日期下一行用全角括号。" getImage="GWImage" />
+          <button id="op41" label="附件说明" tag="s_D1" onAction="GWAction" size="normal" screentip="D1 · 附件说明" supertip="前空一行，长名称自动悬挂缩进。" getImage="GWImage" />
+          <button id="op42" label="附件标识" tag="s_G1" onAction="GWAction" size="normal" screentip="G1 · 附件标识" supertip="单份附件另起一页，手动输入附件。" getImage="GWImage" />
+          <button id="op43" label="附件标题" tag="s_G2" onAction="GWAction" size="normal" screentip="G2 · 附件标题" supertip="附件第三行，二号小标宋居中。" getImage="GWImage" />
+        </group>
+        <group id="ggpub" label="版记与页码">
+          <button id="op44" label="抄送机关" tag="s_H1" onAction="GWAction" size="normal" screentip="H1 · 抄送机关" supertip="四号仿宋。抄送名单以句号结束。" getImage="GWImage" />
+          <button id="op45" label="印发信息" tag="s_H2" onAction="GWAction" size="normal" screentip="H2 · 印发信息" supertip="含抄送时使用，印发机关和日期间按 Tab。" getImage="GWImage" />
+          <button id="op46" label="无抄送栏" tag="s_H3" onAction="GWAction" size="normal" screentip="H3 · 无抄送栏" supertip="无抄送时使用，带上下两条粗线。" getImage="GWImage" />
+          <button id="op47" label="页码样式" tag="s_I1" onAction="GWAction" size="large" screentip="I1 · 页码样式" supertip="双击页脚后应用，仅格式化当前页码段落。" getImage="GWImage" />
+        </group>
+        <group id="gwTools" label="智能排版">
+          <button id="gwSmart" label="整理文稿" tag="smart" size="large" getImage="GWImage" onAction="GWAction" supertip="排版副本、清理空格、标题分行及分页优化。"/>
+          <button id="gwAgency" label="机关信息" tag="agency" size="large" getImage="GWImage" onAction="GWAction" supertip="设置本机机关名称和代字，生成红头。"/>
+        </group>
+        <group id="gghelp" label="检查与帮助">
+          <button id="btnNext" label="下一空位" tag="next" size="large" getImage="GWImage" onAction="GWAction" />
+          <button id="btnReview" label="排版自查" tag="review" size="large" getImage="GWImage" onAction="GWAction" />
+          <button id="btnStandard" label="执行标准" tag="standard" size="large" getImage="GWImage" onAction="GWAction" supertip="查阅 GB/T 9704—2012《党政机关公文格式》，搜索条款和式样。" />
+          <button id="btnHelp" label="使用说明" tag="help" getImage="GWImage" onAction="GWAction" />
+          <button id="btnTest" label="加载项自检" tag="diag" getImage="GWImage" onAction="GWAction" />
+          <button id="btnAbout" label="关于" tag="about" getImage="GWImage" onAction="GWAction" />
+        </group>
+      </tab>
+    </tabs>
+  </ribbon>
+</customUI>
+
+

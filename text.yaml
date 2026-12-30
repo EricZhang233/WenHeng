@@ -1,0 +1,118 @@
+about: Windows 版 Microsoft Word 加载项\n开发者  EricSoft\n作者  EricZhang\ngithub.com/EricZhang233
+help: -help  查看命令\nskill  输出内置指南\nregister / unregister  注册或注销 Word 加载项\nagency get  查询机关\nagency set "机关全称" "代字"  保存机关\nstandard [关键词]  查询内嵌标准\nrun <ID>  在当前 Word 文档执行操作\nreport <review|diag|smart|agency|about|help>  获取检查结果或可选动作\n涉及编辑的操作会修改当前文档或选区。
+word: 请先启动 Word 并确保文衡公文已加载。
+invalid: 参数无效，请使用 -help 查看命令。
+description: 党政机关公文模板、排版检查与标准查阅
+extra: draft  生成排版副本\ncleanDraft  清洗并排版\nbreakTitle  标题分行\npaging  优化分页\ngithub  作者主页\npreview  打印预览\nstyles  Word 样式\nloc:font  定位正文偏差\nloc:space  定位空段\nloc:secN  定位第 N 节
+open: 请先打开文档。
+pane: Word 尚未提供任务窗格服务。
+editable: 请使用可编辑的普通文档。
+create: 请先点击新建公文。当前文档未修改。
+footer: 请先双击页脚，选中页码段落。
+body: 请回到文档正文。
+signer: 请只选中签发人标签或姓名。
+empty: 请在空段落内使用。
+unknown: 未识别该操作。
+insertHere: 请将光标放到表格外的空白段落，已有文字未改动。
+insert: 插入公文部件
+select: 请先选择文字。
+plain: 请选择同一段纯文字，手动换行会保留。
+mixed: 混合字宽，请分开选择。
+fit: 缩至一行
+fitFail: 无法缩至一行，已恢复原字宽。
+width: 字宽 {0}% · Ctrl+Z 撤销
+none: 没有匹配项，请刷新检查结果。
+agencyError: 请检查机关名称和代字。
+complex: 仅支持单节纯文字稿，请先核对列表、隐藏文字及其他对象。
+pageBreak: 请选择非空、无分页符的纯文字稿。
+limit: 超过 800 段，请分篇处理。
+noCopy: 未建立副本。
+paragraphs: 段落数不一致，请检查特殊字符。
+copyCheck: 副本文字核对失败。
+revision: 请使用可编辑、未开启修订的公文副本。
+split: 标题分行
+paginate: 优化分页
+title: 请把光标放在自动折行的纯文字公文标题中。
+manual: 未找到合适的分行处，建议手动调整。
+dimensions: 纸宽|纸高|上|下|左|右
+gutter: 有装订线偏移
+mirror: 对称页边距
+grid: 网格未设为 22 行 × 28 字
+kept: 保留 {0} 个横向节。
+noPortrait: 没有纵向节。
+aligned: 已有版式符合设置。
+pageUndo: 设置公文页面版式
+sectionError: 第 {0} 节未完成，{1}
+undo: 已有更改可以按 Ctrl+Z 撤销。
+applied: 公文版式已应用至 {0} 个纵向节。{1} Ctrl+Z 可一次撤销。
+draft: 纯文字稿 → 公文副本|取单节主文文字，识别标题、四级序号、主送、正文、附件和落款。保留手打序号，不自动续编。副本不带原格式、页眉页脚或书签。请逐段复核。
+cleanDraft: 清理空格并排版|另建副本，同时去掉段首尾空格和汉字间连续空格。保留空段、制表符和手动换行。姓名或对齐用空格也可能被清理。
+breakTitle: 标题分行|将光标放入已自动折行的 B0 标题。在靠近中间的常用词前插入一个手动换行。请核对语义和行数。
+paging: 优化分页|修改当前公文。标题、署名与下一段同页，正文启用孤行控制。请核对落款与末页。可按 Ctrl+Z 撤销。
+saveAgency: 本机机关信息|填机关全称和发文代字。保存后，新插入的部件自动带入。填写代字后默认使用当年年份，序号仍需手填。清空并保存可恢复占位符。
+p_header: 普通红头|在公文空段插入机关标志、文号和分隔线。
+p_upper: 上行文红头|附签发人姓名占位符。
+p_redNotice: 正式通知|用已保存信息生成完整通知框架。
+connected: Word {0}  ·  本地加载项已连接
+current: 当前文档
+attached: 关联模板
+stylesCount: {0} / {1} 公文样式
+full: 版头、正文、落款、附件和版记样式齐全。
+missing: 缺少 {0}。请从新建公文开始。
+ready: 文档可编辑
+locked: 当前文档受限
+place: 插入单个部件时请将光标置于正文空段。
+resources: 内嵌资源
+assets: 无宏模板  ·  12 个红头框架\n5 个正文框架  ·  13 个组合部件
+sec: 第 {0} 节 · {1}
+page: 页面版式
+wide: 当前文档仅含横向节。
+goal: A4  ·  每页 22 行，每行 28 字\n上 37  下 35  左 28  右 26 mm
+placeholders: 占位内容
+placeholderCount: 还有 {0} 处方括号内容
+noPlaceholders: 未发现半角方括号占位文字。
+checkPlaceholders: 请核对方括号内容，点击可依次定位。
+fontTitle: 正文 · 三号仿宋
+noText: 没有可检查的 C2 正文段落。
+issues: 检查 {0} 段，{1} 段存在混合字体、字号或其他偏差。
+spaces: 连续空段
+noSpaces: 未发现两个以上相邻空段。
+duplicates: 发现 {0} 处连续空段，核对是否重复留白。
+final: 交稿前人工复核
+check: 核对文号、签发人、落款与用印。检查附件顺序、奇偶页码，并将版记末线对齐末页版心下缘。
+tabs: 自查|说明|标准|加载项|关于
+refresh: 刷新
+active: 请先激活对应文档
+return: 切回原来的 Word 窗口，再点刷新。
+new: 新建与插入|点新建公文得到空白文档。整篇框架遇到已有内容会新建一份。单个部件只插入光标所在的空段，不覆盖已有内容。
+layout: 页面版式|所有纵向节改为 A4，上 37、下 35、左 28、右 26 毫米，清除装订线和对称页边距，设置 22 行 × 28 字网格。横向节保持原样。
+fitInfo: 缩至一行|选中文字或将光标放在段内，点缩至一行。保留字号和手动换行，恢复字宽会设为 100%。
+locate: 检查与定位|修改文字后点刷新。点击定位按钮可跳转至原文。自查不改文档。
+styles: 公文样式速查|从功能区直接套用。A7、A8 先选中文字，I1 需进入页脚。
+fonts: 三号仿宋|三号黑体|红色小标宋，默认 36 磅。按机关名称长度调整。|二号小标宋，居中|三号楷体|在文号下方的空段使用，红线与版心等宽。|仅在单位要求时使用，与普通红线二选一。|四号仿宋|四号宋体，奇页靠右，偶页靠左
+basis: 排版依据|GB/T 9704—2012《党政机关公文格式》\n模板采用 A4 纸、156 × 225 毫米版心和每页 22 行、每行 28 字的正文网格。
+offline: 本地工作方式|内嵌无宏模板。新建公文时将模板展开到当前用户目录。排版检查在本机执行，文档内容不上传。
+failed: 读取未完成
+saved: 机关信息已保存在本机。
+copied: 已生成新副本，请在新窗口复核样式。
+done: 操作完成。修改文档后请刷新检查结果。
+searchStandard: 搜索执行标准
+searchHelp: 搜索使用说明
+smart: 整理文稿  /  副本与分页
+agency: 机关信息  /  红头与通知
+search: 搜索
+review: 基础检查    {0} 项需核对
+diag: 运行状态与文档环境
+version: 版本与作者
+hint: 可搜索样式编号、字号或使用场景。
+reviewHint: 仅读取当前文档。修改后请点击刷新。
+pass: 通过
+verify: 核对
+buttons: 生成排版副本|清洗并生成|优化当前公文|分行|保存设置|生成通知|插入红头|应用页面版式|新建公文|查看样式|打印预览|GitHub 主页|应用此样式|下一空位|定位原文
+agencyName: 机关全称
+agencyCode: 机关代字
+clause: 查标准
+agencyHint: 保存后再插入。离开此页会丢弃未保存的输入。
+stdHint: GB/T 9704—2012  ·  搜条款号、关键词或图名
+found: {0} 项匹配  ·  清空搜索可查看全文
+notFound: 未找到结果，请换个关键词。

@@ -1,0 +1,25 @@
+esiVersion: 'v1.0.1'
+productName: WenHeng
+productId: WenHeng
+publisher: EricSoft
+icon: ../bin/Release/WenHeng.ico
+mainExecutable: WenHeng.exe
+architecture: x64
+version:
+  file: ../bin/Release/WenHeng.exe
+defaultInstallSubdirectory: '{UserPrograms}\{publisher}\{productName}'
+installDirectoryName: '{productName}'
+tempSubdirectory: '{publisher}\{productName}'
+allowExtract: false
+defaultKeepData: true
+defaultDesktopShortcut: false
+defaultStartMenuShortcut: false
+startupScope: off
+requiredPayloadFiles: [WenHeng.exe, WenHeng.Word.dll]
+postInstallCommand: '"{installDir}\{mainExecutable}" register'
+postInstallMode: required
+postUninstallCommand: '"%LocalAppData%\EricSoft\WenHeng\Maintenance.exe" unregister'
+postUninstallMode: required
+dataLocations:
+  - type: registry
+    path: 'HKCU\Software\EricSoft\WenHeng'
