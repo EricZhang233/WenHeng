@@ -34,7 +34,7 @@ jobs:
         with:
           ref: refs/tags/${{ inputs.tag }}
           persist-credentials: false
-      - name: Build tagged sources and validate package
+      - name: Restore Office references, build tagged sources and validate Setup
         id: package
         shell: pwsh
         env:
@@ -42,7 +42,8 @@ jobs:
         run: |
           $version=[regex]::Match((Get-Content Version.cs -Raw),'Version = "(\d+\.\d+\.\d+)"').Groups[1].Value
           if (!$version -or $env:RELEASE_TAG -cne "v$version") {throw 'Version.cs'}
-          & ./build.ps1 -Setup
+          pwsh.exe -NoProfile -File ./build.ps1 -Setup
+          if ($LASTEXITCODE -ne 0) { throw 'WenHeng build failed' }
           $file=Get-Item "bin/Release/WenHeng_Setup_$version.exe"
           if (!$file.Length -or $file.VersionInfo.ProductVersion -ne $version) {throw $file.Name}
           "version=$version","artifact_name=WenHeng-$version","setup_name=$($file.Name)","setup_path=$($file.FullName)" | Add-Content $env:GITHUB_OUTPUT

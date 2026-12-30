@@ -5,7 +5,18 @@ Set-Location $PSScriptRoot
 if($Setup -and $Configuration -ne 'Release'){throw 'Release'}
 $version=[regex]::Match((Get-Content Version.cs -Raw),'Version = "(\d+\.\d+\.\d+)"').Groups[1].Value
 if(!$version){throw 'Version.cs'}
-$env:RUNNER_TEMP=$env:TEMP=$env:TMP=[IO.Directory]::CreateDirectory((Join-Path (Split-Path $PSScriptRoot) '.temp\WenHeng')).FullName
+$scratch=if($env:GITHUB_ACTIONS -eq 'true'){Join-Path $env:RUNNER_TEMP 'WenHeng'}else{Join-Path (Split-Path $PSScriptRoot) '.temp\WenHeng'}
+$env:RUNNER_TEMP=$env:TEMP=$env:TMP=[IO.Directory]::CreateDirectory($scratch).FullName
+$office=Join-Path $scratch 'Office.dll'
+$package=Join-Path $scratch 'microsoftofficecore.15.0.0.nupkg'
+$digest='A57440C73CEDDD32AAFEF6F25979F35C7ABF82D23FC9D74C6DB033224F598478'
+if(!(Test-Path -LiteralPath $package) -or (Get-FileHash $package).Hash -ne $digest){
+    Invoke-WebRequest 'https://api.nuget.org/v3-flatcontainer/microsoftofficecore/15.0.0/microsoftofficecore.15.0.0.nupkg' -OutFile $package
+}
+if((Get-FileHash $package).Hash -ne $digest){throw 'MicrosoftOfficeCore SHA256'}
+$zip=[IO.Compression.ZipFile]::OpenRead($package)
+try{[IO.Compression.ZipFileExtensions]::ExtractToFile($zip.GetEntry('lib/net35/Office.dll'),$office,$true)}finally{$zip.Dispose()}
+if([Reflection.AssemblyName]::GetAssemblyName($office).FullName -ne 'office, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c'){throw 'Office.dll'}
 $out=[IO.Directory]::CreateDirectory("$PSScriptRoot\bin\$Configuration").FullName
 $payload=[IO.Directory]::CreateTempSubdirectory('payload-').FullName
 try{
@@ -50,10 +61,10 @@ $flags+="/win32icon:$out\WenHeng.ico"
 $flags+="/resource:$out\WenHeng.png,WenHeng.png"
 if($Configuration -eq 'Release'){$flags+='/optimize+'}else{$flags+='/debug+'}
 foreach($item in Get-Item Resources/ribbon.xml,Resources/guide.txt){$flags+="/resource:$($item.FullName),$($item.Name)"}
-$lib=@('/r:System.Windows.Forms.dll','/r:System.Drawing.dll',"/r:$env:windir\assembly\GAC_MSIL\office\15.0.0.0__71e9bce111e9429c\OFFICE.DLL","/r:$env:windir\assembly\GAC\Extensibility\7.0.3300.0__b03f5f7f11d50a3a\extensibility.dll",'/resource:Resources\checked.dotx,blank.dotx')
+$refs=@('/r:System.Windows.Forms.dll','/r:System.Drawing.dll',"/r:$office")
+$lib=$refs+@('/resource:Resources\checked.dotx,blank.dotx')
 foreach($item in Get-Item Resources/styles.txt,Resources/images.txt,Resources/partnew.txt,Resources/standard.html,Resources/pg*.png,Resources/images/*.png){$lib+="/resource:$($item.FullName),$($item.Name)"}
 & $csc @flags @lib /target:library "/out:$payload\WenHeng.Word.dll" Version.cs text.cs Core\core.cs Core\actions.cs Core\smart.cs Core\layout.cs ui.cs
-$refs=$lib[0..3]
 & $csc @flags @refs /target:exe "/out:$payload\WenHeng.exe" "/r:$payload\WenHeng.Word.dll" Version.cs text.cs Core\Registration.cs Cli.cs
 foreach($name in 'WenHeng.exe','WenHeng.Word.dll'){
 if((Get-Item "$payload\$name").VersionInfo.ProductVersion -ne $version){throw $name}}

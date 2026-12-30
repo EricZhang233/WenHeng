@@ -6,10 +6,17 @@ using System.Runtime.InteropServices;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Windows.Forms;
-using Extensibility;
 using Office=Microsoft.Office.Core;
 [assembly:ComVisible(false)]
 namespace EricGW{
+[ComImport,ComVisible(true),Guid("B65AD801-ABAF-11D0-BB8B-00A0C90F2744"),InterfaceType(ComInterfaceType.InterfaceIsDual)]
+public interface IDTExtensibility2{
+[DispId(1)]void OnConnection([In,MarshalAs(UnmanagedType.IDispatch)]object application,[In]int mode,[In,MarshalAs(UnmanagedType.IDispatch)]object obj,[In,MarshalAs(UnmanagedType.SafeArray,SafeArraySubType=VarEnum.VT_VARIANT)]ref Array custom);
+[DispId(2)]void OnDisconnection([In]int mode,[In,MarshalAs(UnmanagedType.SafeArray,SafeArraySubType=VarEnum.VT_VARIANT)]ref Array custom);
+[DispId(3)]void OnAddInsUpdate([In,MarshalAs(UnmanagedType.SafeArray,SafeArraySubType=VarEnum.VT_VARIANT)]ref Array custom);
+[DispId(4)]void OnStartupComplete([In,MarshalAs(UnmanagedType.SafeArray,SafeArraySubType=VarEnum.VT_VARIANT)]ref Array custom);
+[DispId(5)]void OnBeginShutdown([In,MarshalAs(UnmanagedType.SafeArray,SafeArraySubType=VarEnum.VT_VARIANT)]ref Array custom);
+}
 [ComVisible(true),Guid("621997B5-27B3-4589-A73D-C5A87F3CAB19"),InterfaceType(ComInterfaceType.InterfaceIsIDispatch)]
 public interface IActions{
 [DispId(1)]void GWAction(Office.IRibbonControl c);
@@ -27,8 +34,8 @@ internal static string[] Lines(string file){return Read(file).Split(new[]{'\r','
 static Dictionary<string,string> Pairs(string file){return Lines(file).ToDictionary(s=>s.Split('=')[0],s=>s.Substring(s.IndexOf('=')+1));}
 static Dictionary<string,string> icons=Pairs("images.txt"),parts=Pairs("partnew.txt"),styles=Lines("styles.txt").ToDictionary(s=>s.Split(' ')[0]);
 public string GetCustomUI(string id){return Read("ribbon.xml").TrimStart('\uFEFF');}
-public void OnConnection(object application,ext_ConnectMode mode,object obj,ref Array custom){app=application;((Office.COMAddIn)obj).Object=this;}
-public void OnDisconnection(ext_DisconnectMode mode,ref Array custom){foreach(var v in panes.Values)try{v.Delete();}catch{}panes.Clear();factory=null;app=null;}
+public void OnConnection(object application,int mode,object obj,ref Array custom){app=application;((Office.COMAddIn)obj).Object=this;}
+public void OnDisconnection(int mode,ref Array custom){foreach(var v in panes.Values)try{v.Delete();}catch{}panes.Clear();factory=null;app=null;}
 public void OnAddInsUpdate(ref Array custom){}
 public void OnStartupComplete(ref Array custom){}
 public void OnBeginShutdown(ref Array custom){}

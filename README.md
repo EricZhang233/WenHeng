@@ -44,7 +44,7 @@
 
 ## 从源码构建
 
-构建机需要 PowerShell 7、Git、.NET Framework 4.8 编译器、Office 互操作程序集，以及带 MSVC 和 Windows SDK 的 Visual Studio C++ 工具链。请在仓库根目录运行。
+构建机需要 PowerShell 7、Git、.NET Framework 4.8 编译器，以及带 MSVC 和 Windows SDK 的 Visual Studio C++ 工具链。构建时无需安装 Office。首次构建从 NuGet 获取 MicrosoftOfficeCore 15.0.0，校验包的 SHA-256 和程序集标识后用作编译引用。运行加载项仍需桌面版 Word。请在仓库根目录运行。
 
 ```powershell
 pwsh.exe -NoProfile -File .\build.ps1 -Configuration Debug
